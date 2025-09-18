@@ -1,0 +1,744 @@
+/* General body */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Canvas for PCB/animation background */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+/* Header */
+header {
+  text-align: center;
+  padding: 3rem 1rem 2rem;
+  position: relative;
+  z-index: 10; /* ensure it appears above animations */
+}
+
+/* Candidate photo */
+.candidate-photo {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 3px solid #00ffc8;
+  box-shadow: 0 0 20px #00ffc8;
+  margin-bottom: 1rem;
+}
+
+/* Name */
+header h1 {
+  font-size: 3rem; /* bigger and professional */
+  font-weight: 700;
+  color: hsl(0, 100%, 50%); /* neon cyan */
+  text-shadow: 0 0 10px #00ffc8, 0 0 20px #00ffcc, 0 0 30px #00ffee;
+  margin: 0.3rem 0;
+}
+
+/* Title / Role */
+header h2 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #ffffff; /* white for professional look */
+  text-shadow: 0 0 6px #00ffc8, 0 0 12px #00ffcc;
+  margin: 0;
+}
+
+/* Download button */
+.download-btn {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.6rem 1.5rem;
+  background: linear-gradient(90deg, #00ffc8, #00aaff, #ffcc00);
+  color: #000;
+  font-weight: 600;
+  border-radius: 25px;
+  text-decoration: none;
+  box-shadow: 0 0 15px rgba(0,255,204,0.8);
+  transition: all 0.3s ease;
+}
+
+.download-btn:hover {
+  box-shadow: 0 0 25px rgba(0,255,204,1);
+  transform: scale(1.05);
+}
+
+
+/* Name and title */
+h1 {
+  font-size: 2.5rem;
+  color: #0ff;
+  margin: 0.5rem 0;
+  text-shadow: 0 0 8px #0ff;
+}
+
+h2 {
+  font-weight: 400;
+  color: #0ff;
+  margin: 0.2rem 0;
+  font-size: 1.2rem;
+  text-shadow: 0 0 5px #0ff;
+}
+
+/* Resume download button */
+.download-btn {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.6rem 1rem;
+  background: linear-gradient(45deg,#00ffcc,#ffcc00,#ff4d4d);
+  color: #000;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+.download-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(255,255,255,0.7);
+}
+
+/* Section title */
+.section-title {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  border-left: 4px solid #0ff;
+  padding-left: 0.5rem;
+  text-shadow: 0 0 5px #0ff;
+}
+
+/* List style */
+ul {
+  line-height: 1.8;
+  margin-left: 1.2rem;
+}
+
+/* Skill tags */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.tag {
+  display: inline-block;
+  margin: 0.3rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  background: rgba(0,255,204,0.15);
+  border: 1px solid #0ff;
+  color: #0ff;
+  font-size: 0.85rem;
+  text-shadow: 0 0 3px #0ff;
+  transition: all 0.3s ease;
+}
+
+.tag:hover {
+  background: linear-gradient(45deg,#00ffcc,#ffcc00,#ff4d4d);
+  border-color: #fff;
+  color: #000;
+}
+
+/* Robots and orbiting elements */
+.robot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  color: #000;
+  font-weight: bold;
+  box-shadow: 0 0 15px #fff, inset 0 0 8px rgba(255,255,255,0.2);
+  cursor: default;
+  position: absolute;
+  z-index: 2;
+  transition: transform 0.3s ease;
+}
+
+.robot:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 25px #fff, inset 0 0 15px rgba(255,255,255,0.3);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 2rem;
+  background: rgba(0,0,0,0.7);
+  margin-top: 3rem;
+  font-size: 0.9rem;
+  color: #0ff;
+  text-shadow: 0 0 5px #0ff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1rem; }
+  .candidate-photo { width: 100px; height: 100px; }
+  .robot { width: 30px; height: 30px; font-size: 1rem; }
+}
+
+/* Resume container two-column layout */
+/* Resume container two-column layout */
+.resume-container {
+  display: flex;
+  justify-content: space-between;
+  padding: 2rem 5%;
+  z-index: 10; /* above canvas */
+  position: relative;
+  gap: 2%;
+}
+
+/* Left and Right columns */
+.left-column, .right-column {
+  width: 48%;
+  background: rgba(0,0,0,0.9); /* more opaque */
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 0 25px rgba(0,255,204,0.8);
+  border: 1px solid rgba(0,255,204,0.9);
+  color: #e0fff8; /* brighter text */
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* Section styling */
+/* section {
+  margin-bottom: 2rem;
+  position: relative;
+  transition: all 0.3s ease;
+} */
+/* Scroll animation setup */
+/* Fade-in + neon glow animation */
+/* Base section styling */
+section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease-out;
+  box-shadow: 0 0 0px rgba(0,255,204,0);
+  border-left: 5px solid rgba(0,255,204,0.3);
+}
+
+/* Section visible with glow animation */
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+  animation: neonPulse 2s infinite alternate;
+}
+
+/* Neon pulse keyframes for multi-color effect */
+section:nth-of-type(1).visible {
+  animation: neonPulseCyan 2s infinite alternate;
+  border-left-color: #00ffc8;
+}
+
+section:nth-of-type(2).visible {
+  animation: neonPulseMagenta 2s infinite alternate;
+  border-left-color: #ff00ff;
+}
+
+section:nth-of-type(3).visible {
+  animation: neonPulseYellow 2s infinite alternate;
+  border-left-color: #ffcc00;
+}
+
+section:nth-of-type(4).visible {
+  animation: neonPulseBlue 2s infinite alternate;
+  border-left-color: #00aaff;
+}
+
+section:nth-of-type(5).visible {
+  animation: neonPulseGreen 2s infinite alternate;
+  border-left-color: #00ff44;
+}
+
+section:nth-of-type(6).visible {
+  animation: neonPulsePink 2s infinite alternate;
+  border-left-color: #ff77cc;
+}
+
+section:nth-of-type(7).visible {
+  animation: neonPulseOrange 2s infinite alternate;
+  border-left-color: #ff8800;
+}
+
+/* Keyframes for each color pulse */
+@keyframes neonPulseCyan {
+  from { box-shadow: 0 0 15px #00ffc8, 0 0 30px #00ffcc; }
+  to { box-shadow: 0 0 30px #00ffc8, 0 0 60px #00ffcc; }
+}
+
+@keyframes neonPulseMagenta {
+  from { box-shadow: 0 0 15px #ff00ff, 0 0 30px #ff66ff; }
+  to { box-shadow: 0 0 30px #ff00ff, 0 0 60px #ff66ff; }
+}
+
+@keyframes neonPulseYellow {
+  from { box-shadow: 0 0 15px #ffcc00, 0 0 30px #ffe066; }
+  to { box-shadow: 0 0 30px #ffcc00, 0 0 60px #ffe066; }
+}
+
+@keyframes neonPulseBlue {
+  from { box-shadow: 0 0 15px #00aaff, 0 0 30px #66ddff; }
+  to { box-shadow: 0 0 30px #00aaff, 0 0 60px #66ddff; }
+}
+
+@keyframes neonPulseGreen {
+  from { box-shadow: 0 0 15px #00ff44, 0 0 30px #66ff88; }
+  to { box-shadow: 0 0 30px #00ff44, 0 0 60px #66ff88; }
+}
+
+@keyframes neonPulsePink {
+  from { box-shadow: 0 0 15px #ff77cc, 0 0 30px #ff99dd; }
+  to { box-shadow: 0 0 30px #ff77cc, 0 0 60px #ff99dd; }
+}
+
+@keyframes neonPulseOrange {
+  from { box-shadow: 0 0 15px #ff8800, 0 0 30px #ffaa33; }
+  to { box-shadow: 0 0 30px #ff8800, 0 0 60px #ffaa33; }
+}
+
+/* Neon pulse keyframes */
+@keyframes neonPulse {
+  from {
+    box-shadow: 0 0 15px rgba(0,255,204,0.5), 0 0 30px rgba(0,255,204,0.3);
+    border-left-color: #00ffc8;
+  }
+  to {
+    box-shadow: 0 0 25px rgba(0,255,204,0.9), 0 0 50px rgba(0,255,204,0.5);
+    border-left-color: #00ffea;
+  }
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.section-header .icon {
+  width: 32px;
+  height: 32px;
+  margin-right: 10px;
+  filter: drop-shadow(0 0 8px #00ffc8);
+  animation: iconGlow 2s infinite alternate;
+}
+
+@keyframes iconGlow {
+  from { filter: drop-shadow(0 0 6px #00ffc8); }
+  to { filter: drop-shadow(0 0 15px #00ffea); }
+}
+
+
+/* Section titles with neon glow */
+.section-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  border-left: 5px solid #00ffc8;
+  padding-left: 0.7rem;
+  text-shadow: 0 0 6px #00ffc8, 0 0 12px #00ffcc, 0 0 18px #00ffee;
+}
+
+
+/* Lists inside sections */
+ul {
+  margin-left: 1.2rem;
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+/* Paragraphs inside sections */
+p {
+  font-size: 1.08rem;
+  line-height: 1.7;
+  text-shadow: 0 0 4px rgba(0,255,204,0.4);
+}
+
+/* Tags flex */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.tag {
+  display: inline-block;
+  margin: 0.3rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 25px;
+  background: rgba(0,255,204,0.25);
+  border: 1.5px solid #0ff;
+  color: #00ffc8;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-shadow: 0 0 4px #0ff;
+  transition: all 0.3s ease;
+}
+
+.tag:hover {
+  background: linear-gradient(45deg,#00ffcc,#ffcc00,#ff4d4d);
+  border-color: #fff;
+  color: #000;
+}
+
+/* Responsive adjustments */
+@media(max-width: 1024px){
+  .resume-container {
+    flex-direction: column;
+  }
+  .left-column, .right-column {
+    width: 100%;
+    margin-bottom: 2rem;
+  }
+}
+/* General Section Base */
+.resume-section {
+  margin-bottom: 30px;
+  padding: 30px 25px;
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+/* Animated Circuit Board Background */
+.resume-section::before,
+.resume-section::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background-size: 40px 40px;
+  animation: pcbMove 10s linear infinite;
+  z-index: 0;
+}
+.resume-section::after {
+  filter: blur(3px);
+  opacity: 0.4;
+}
+@keyframes pcbMove {
+  from { transform: translate(0, 0); }
+  to { transform: translate(40px, 40px); }
+}
+
+/* Different PCB Layer Colors */
+.about::before {
+  background: repeating-linear-gradient(
+    90deg, rgba(0, 255, 200, 0.15) 0 2px, transparent 2px 40px
+  ),
+  repeating-linear-gradient(
+    0deg, rgba(0, 255, 150, 0.15) 0 2px, transparent 2px 40px
+  );
+}
+.contact::before {
+  background: repeating-linear-gradient(
+    90deg, rgba(0, 200, 255, 0.15) 0 2px, transparent 2px 40px
+  ),
+  repeating-linear-gradient(
+    0deg, rgba(0, 100, 255, 0.15) 0 2px, transparent 2px 40px
+  );
+}
+.experience::before {
+  background: repeating-linear-gradient(
+    90deg, rgba(200, 0, 255, 0.15) 0 2px, transparent 2px 40px
+  ),
+  repeating-linear-gradient(
+    0deg, rgba(150, 0, 200, 0.15) 0 2px, transparent 2px 40px
+  );
+}
+.education::before {
+  background: repeating-linear-gradient(
+    90deg, rgba(255, 200, 0, 0.15) 0 2px, transparent 2px 40px
+  ),
+  repeating-linear-gradient(
+    0deg, rgba(255, 150, 0, 0.15) 0 2px, transparent 2px 40px
+  );
+}
+.skills::before {
+  background: repeating-linear-gradient(
+    90deg, rgba(0, 255, 255, 0.15) 0 2px, transparent 2px 40px
+  ),
+  repeating-linear-gradient(
+    0deg, rgba(0, 200, 200, 0.15) 0 2px, transparent 2px 40px
+  );
+}
+.projects::before {
+  background: repeating-linear-gradient(
+    90deg, rgba(0, 255, 100, 0.15) 0 2px, transparent 2px 40px
+  ),
+  repeating-linear-gradient(
+    0deg, rgba(0, 200, 150, 0.15) 0 2px, transparent 2px 40px
+  );
+}
+.achievements::before {
+  background: repeating-linear-gradient(
+    90deg, rgba(255, 0, 150, 0.15) 0 2px, transparent 2px 40px
+  ),
+  repeating-linear-gradient(
+    0deg, rgba(200, 0, 100, 0.15) 0 2px, transparent 2px 40px
+  );
+}
+
+/* Section Content Above Background */
+.resume-section * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hover Glow */
+.resume-section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 15px rgba(0, 255, 200, 0.4);
+}
+
+/* Section description styling */
+/* Background Circuit Board Animation */
+.resume-section::before,
+.resume-section::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(0, 255, 200, 0.1) 0px,
+    rgba(0, 255, 200, 0.1) 2px,
+    transparent 2px,
+    transparent 40px
+  ),
+  repeating-linear-gradient(
+    0deg,
+    rgba(0, 157, 255, 0.1) 0px,
+    rgba(0, 157, 255, 0.1) 2px,
+    transparent 2px,
+    transparent 40px
+  );
+  animation: pcbMove 10s linear infinite;
+  z-index: 0;
+}
+.resume-section::after {
+  filter: blur(3px);
+  opacity: 0.5;
+}
+@keyframes pcbMove {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(40px, 40px);
+  }
+}
+
+/* Section content stays above background */
+.resume-section * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hover effect */
+.resume-section:hover {
+  background: rgba(0, 255, 200, 0.08);
+  transform: translateY(-5px);
+  box-shadow: 0 0 15px rgba(0, 255, 200, 0.3);
+}
+
+/* Section Headers */
+.resume-section h2 {
+  font-size: 1.6rem;
+  margin-bottom: 15px;
+  color: #00ffc8;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.resume-section h2 i {
+  margin-right: 10px;
+  color: #009dff;
+}
+
+/* Paragraphs */
+.resume-section p {
+  padding: 4%;
+  font-size: 1.1rem;
+  text-align: justify;
+  margin-bottom: 15px;
+}
+
+/* Lists */
+.resume-section ul {
+  padding: 4%;
+  list-style: none;
+  padding-left: 1.2rem;
+}
+.resume-section ul li {
+  margin-bottom: 12px;
+  position: relative;
+  padding-left: 1.8rem;
+  font-size: 1.05rem;
+}
+.resume-section ul li::before {
+  content: "⚡";
+  position: absolute;
+  left: 0;
+  color: #00ffc8;
+  text-shadow: 0 0 8px #00ffc8;
+  animation: glowBullet 1.5s infinite alternate;
+}
+@keyframes glowBullet {
+  from {
+    text-shadow: 0 0 6px #00ffc8;
+  }
+  to {
+    text-shadow: 0 0 14px #00ffe7;
+  }
+}
+/* Bullet glow animation */
+@keyframes glowBullet {
+  from { text-shadow: 0 0 6px #00ffc8; }
+  to { text-shadow: 0 0 14px #00ffe7; }
+}
+
+/* Section headers with futuristic separators */
+.resume-section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  position: relative;
+  color: #00ffc8;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.resume-section h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, #00ffc8, #009dff);
+  margin-top: 6px;
+  border-radius: 3px;
+  animation: glowLine 2s infinite alternate;
+}
+
+/* Glowing line animation */
+@keyframes glowLine {
+  from { box-shadow: 0 0 6px #00ffc8; }
+  to { box-shadow: 0 0 14px #009dff; }
+}
+
+.skills {
+    padding: 4%;
+}
+.contacts{
+    padding: 4%;
+}
+
+/* Contact Section Styling */
+.contacts ul {
+    cursor: pointer;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.contacts li {
+    display: flex;
+    align-items: center;
+    margin: 12px 0;
+    font-size: 1.1rem;
+    color: #e0e0e0;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: transform 0.2s ease-in-out, color 0.3s;
+}
+
+.contacts li:hover {
+    color: #ffffff;
+    transform: translateX(5px);
+}
+
+.contacts a {
+    color: #00e0ff;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 6px;
+    transition: color 0.3s;
+}
+
+.contacts a:hover {
+    color: #ff00ff;
+    text-shadow: 0px 0px 8px #ff00ff;
+}
+
+/* Icons beside text */
+.sub-icon {
+    margin-right: 10px;
+    flex-shrink: 0;
+    filter: drop-shadow(0px 0px 6px rgba(255, 0, 255, 0.6));
+    transition: transform 0.3s, filter 0.3s;
+}
+
+.contacts li:hover .sub-icon {
+    transform: scale(1.2);
+    filter: drop-shadow(0px 0px 10px rgba(0, 255, 255, 0.9));
+}
+/* Portfolio Section */
+.portfolio ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.portfolio li {
+    display: flex;
+    align-items: center;
+    margin: 12px 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.portfolio a {
+    display: flex;
+    align-items: center;
+    color: #00e0ff;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 6px;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.portfolio a:hover {
+    color: #ff00ff;
+    transform: translateX(6px);
+    text-shadow: 0px 0px 10px #ff00ff;
+}
+
+/* Portfolio Icon Glow */
+.portfolio .sub-icon {
+    margin-right: 10px;
+    flex-shrink: 0;
+    filter: drop-shadow(0px 0px 6px rgba(0, 204, 255, 0.7));
+    transition: transform 0.3s, filter 0.3s;
+}
+
+.portfolio a:hover .sub-icon {
+    transform: scale(1.2);
+    filter: drop-shadow(0px 0px 12px rgba(255, 0, 255, 1));
+}
